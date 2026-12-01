@@ -37,7 +37,7 @@ mockito = "1.7.2"
 num_cpus = "1.17.0"
 parse_link_header = "0.4.1"
 pretty_assertions = "1.4.1"
-qrcode = "0.14.1"
+qrcode = "0.15.0"
 rand = "0.10.3"
 regex = "1.13.1"
 reqwest = { version = "0.13.5", default-features = false, features = ["charset", "http2", "json", "multipart", "native-tls-vendored", "query", "system-proxy"] }
