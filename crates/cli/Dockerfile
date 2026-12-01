@@ -3,7 +3,7 @@ FROM node:26.12.1-alpine3.24 AS node
 RUN npm install --global --prefix /usr/local yarn@1.22.22
 
 # Build CLI tool
-FROM rust:1.99.1-alpine3.24 AS builder
+FROM rust:1.100.0-alpine3.24 AS builder
 RUN apk --no-cache add musl-dev perl make libconfig-dev openssl-dev libatomic libstdc++
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/lib/node_modules/yarn /usr/local/lib/node_modules/yarn
