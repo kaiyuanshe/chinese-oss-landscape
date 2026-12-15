@@ -186,6 +186,14 @@ const verifyManifest = async () => {
     assert(actual.some((file) => file.path === required), `release artifact is missing ${required}`);
   }
   const indexHtml = await readFile(path.join(dist, "index.html"), "utf8");
+  if (manifest.target_url === "https://ossmap.kaiyuanshe.cn") {
+    assert(manifest.base_path === "/" && indexHtml.includes('<base href="/">'), "Pages must serve the map from the domain root");
+    assert((await readFile(path.join(dist, "CNAME"), "utf8")).trim() === "ossmap.kaiyuanshe.cn", "Pages custom domain mismatch");
+    assert(indexHtml.includes('href="./ai.html"'), "missing companion page link");
+    for (const page of ["ai.html", "galaxy/index.html"]) {
+      assert(actual.some((file) => file.path === page), `missing companion page: ${page}`);
+    }
+  }
   for (const asset of assetReferences(indexHtml)) {
     assert(actual.some((file) => file.path === asset), `index.html references missing asset ${asset}`);
   }

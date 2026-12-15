@@ -95,7 +95,7 @@ npm run preview
 
 构建会编译本仓库生成器，并按各 UI 包的锁文件安装和编译依赖。`validate` 检查站点设置、关于页、正式目录及合成夹具；需要检查旧格式输入时使用 `npm run validate -- --legacy-data`。
 
-`preview` 读取最终 `dist/`，默认端口为 8000，并使用产物中的 `base_path`。按仓库默认配置，访问 `http://127.0.0.1:8000/chinese-oss-landscape/`。预览不会自动重建内容。
+`preview` 读取最终 `dist/`，默认端口为 8000，并使用产物中的 `base_path`。按仓库默认配置，访问 `http://127.0.0.1:8000/`。预览不会自动重建内容。
 
 ```sh
 npm run dev
@@ -126,7 +126,7 @@ npm run build
 
 ## 部署与回滚
 
-先确定实际托管平台、域名、发布子路径和发布负责人，再修改 `settings.yml`。以下地址仅为格式示例，并非已经选定或授权使用的生产域名：
+GitHub Pages 从 `build` 分支根目录发布到 https://ossmap.kaiyuanshe.cn/ 。`settings.yml` 中的 `url` 决定正式地址，构建时为该域名生成 `CNAME`。小 O 入口在 `site/launcher.html`，独立页面在 `site/pages/`，请勿只修改 `build` 分支。以下为其他子路径部署示例：
 
 ```yaml
 url: https://map.example.org
