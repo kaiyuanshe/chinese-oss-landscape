@@ -110,7 +110,7 @@
 
   <!-- Top Navigation & Mode Switcher HUD -->
   <header class="absolute top-4 left-4 right-4 z-30 flex items-center justify-between gap-3 pointer-events-none">
-    
+
     <!-- Left: Brand Title -->
     <div class="glass-panel px-3.5 py-2 rounded-2xl flex items-center space-x-2.5 pointer-events-auto border-l-4 border-cyan-400 flex-shrink-0">
       <div class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></div>
@@ -126,7 +126,7 @@
     <!-- Center: Live Search Bar -->
     <div class="glass-panel px-3.5 py-1.5 rounded-2xl flex items-center space-x-2.5 pointer-events-auto flex-1 max-w-xs sm:max-w-sm mx-2 border border-gray-700/60">
       <i class="fa-solid fa-magnifying-glass text-gray-400 text-xs"></i>
-      <input type="text" id="searchInput" placeholder="搜尋開源社群、企業、技術領域..." 
+      <input type="text" id="searchInput" placeholder="搜尋開源社群、企業、技術領域..."
              class="bg-transparent text-xs text-white placeholder-gray-500 focus:outline-none w-full">
       <button id="clearSearch" class="hidden text-gray-400 hover:text-white text-xs">
         <i class="fa-solid fa-xmark"></i>
@@ -135,7 +135,7 @@
 
     <!-- Right: Mode Selector -->
     <div class="glass-panel px-2.5 py-1.5 rounded-2xl flex items-center space-x-1.5 pointer-events-auto text-xs flex-shrink-0">
-      
+
       <!-- Back to Classic Landscape Button -->
       <a href="../" title="返回 CNCF 经典全景图" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-gray-800/80 hover:bg-cyan-500/20 text-gray-300 hover:text-cyan-300 border border-gray-700/60 hover:border-cyan-400/50 transition flex items-center gap-1.5 active:scale-95 text-xs font-medium no-underline">
         <i class="fa-solid fa-table-cells text-cyan-400"></i>
@@ -240,9 +240,9 @@
 
   <!-- BOTTOM CONTROL PANEL -->
   <footer class="absolute bottom-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-3 pointer-events-none">
-    
+
     <div class="glass-panel px-5 py-2.5 rounded-2xl flex flex-wrap items-center gap-6 pointer-events-auto border border-cyan-500/20 shadow-2xl">
-      
+
       <!-- Part 1: Ecosystem Concentric Tier Legend -->
       <div class="flex items-center gap-3 text-xs border-r border-gray-800 pr-5">
         <div class="flex items-center gap-1.5 text-cyan-400 font-medium text-[11px]">
@@ -273,7 +273,7 @@
         </div>
         <input type="range" id="gravitySlider" min="0.2" max="2.5" step="0.1" value="1.0" class="w-24 sm:w-28 cursor-pointer">
         <span id="gravityVal" class="text-[10px] font-mono text-cyan-300 w-6">1.0x</span>
-        
+
         <div class="tooltip-box glass-panel p-3 rounded-xl border border-cyan-500/40 shadow-2xl text-left">
           <div class="flex items-center gap-1.5 text-cyan-300 font-bold text-xs mb-1">
             <i class="fa-solid fa-magnet"></i>
@@ -756,7 +756,7 @@
       e.preventDefault();
       const zoomFactor = e.deltaY < 0 ? 1.15 : 0.87;
       const newZoom = Math.max(0.18, Math.min(3.8, camera.targetZoom * zoomFactor));
-      
+
       const mouseX = e.clientX;
       const mouseY = e.clientY;
       camera.targetX = mouseX - (mouseX - camera.targetX) * (newZoom / camera.targetZoom);
@@ -786,7 +786,7 @@
       } else {
         drawerYearBox.classList.add('hidden');
       }
-      
+
       const tagsContainer = document.getElementById('drawerTags');
       tagsContainer.innerHTML = '';
       (n.tags.length ? n.tags : [n.domain]).forEach(t => {
@@ -798,7 +798,7 @@
 
       let weightVal = n.tier_level === 'platinum' ? 100 : (n.tier_level === 'gold' ? 80 : (n.tier_level === 'foundation' ? 65 : 45));
       document.getElementById('drawerMassBar').style.width = weightVal + '%';
-      
+
       const linkBtn = document.getElementById('drawerLink');
       if (n.link && n.link.startsWith('http')) {
         linkBtn.href = n.link;
@@ -807,7 +807,7 @@
         linkBtn.href = 'https://www.google.com/search?q=' + encodeURIComponent(n.name + ' 開源');
         linkBtn.style.display = 'flex';
       }
-      
+
       drawer.style.transform = 'translateX(0)';
     }
 
@@ -844,7 +844,7 @@
     searchInput.addEventListener('input', (e) => {
       const q = e.target.value.trim().toLowerCase();
       clearSearch.classList.toggle('hidden', !q);
-      
+
       let matched = 0;
       nodes.forEach(n => {
         const match = !q || n.name.toLowerCase().includes(q) || n.domain.toLowerCase().includes(q) || (n.city && n.city.toLowerCase().includes(q)) || n.tags.some(t => t.toLowerCase().includes(q));
@@ -875,7 +875,7 @@
 
     document.getElementById('btnSpiral').addEventListener('click', () => setActiveMode('spiral'));
     document.getElementById('btnOrbit').addEventListener('click', () => setActiveMode('orbit'));
-    
+
     let supernovaShockwaves = [];
 
     function triggerSupernova() {
@@ -1064,7 +1064,7 @@
           const labelAngle = -Math.PI * 0.15;
           const lx = Math.cos(labelAngle) * info.radius;
           const ly = Math.sin(labelAngle) * info.radius;
-          
+
           ctx.beginPath();
           if (ctx.roundRect) {
             ctx.roundRect(lx - textWidth / 2 - 8, ly - 10, textWidth + 16, 20, 6);

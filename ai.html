@@ -46,7 +46,7 @@
 
   <!-- TOP SECTION: AI Search & Chat Hub -->
   <header class="w-full flex flex-col glass-panel border-b border-cyan-500/20 z-20 shadow-2xl flex-shrink-0">
-    
+
     <!-- Row 1: Header Brand & Intro -->
     <div class="px-5 pt-3 pb-2 flex items-center justify-between border-b border-gray-800/60 bg-slate-900/60">
       <div class="flex items-center gap-3">
@@ -80,7 +80,7 @@
     <div class="px-5 pt-1.5 pb-1.5 max-w-4xl mx-auto w-full">
       <form id="chatForm" class="flex items-center gap-2">
         <div class="relative flex-1">
-          <input type="text" id="userInput" placeholder="向小 O 提问（例如：有哪些数据库项目？、2025赞助伙伴、上海的开源社区）" 
+          <input type="text" id="userInput" placeholder="向小 O 提问（例如：有哪些数据库项目？、2025赞助伙伴、上海的开源社区）"
                  class="w-full pl-3.5 pr-8 py-2 bg-gray-800/90 border border-gray-700 focus:border-cyan-400 rounded-xl text-xs text-white placeholder-gray-500 focus:outline-none transition shadow-inner">
           <button type="button" id="clearBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white">
             <i class="fa-solid fa-xmark text-xs"></i>
@@ -542,7 +542,7 @@
         const list = groups[dom];
         const cardBox = document.createElement('div');
         cardBox.className = 'p-2.5 rounded-xl bg-slate-950/70 border border-gray-800';
-        
+
         const catColor = CLUSTER_CONFIG[dom] ? CLUSTER_CONFIG[dom].color : '#38bdf8';
         cardBox.innerHTML = `
           <div class="flex items-center justify-between pb-1.5 mb-2 border-b border-gray-800/80">
@@ -645,7 +645,7 @@
             <span>下方左侧全景矩阵已完整筛选出全部伙伴卡片，右侧星盘已高亮聚光，下拉即可查看详情与官网。</span>
           </p>
         `;
-      } 
+      }
       // 2. Middleware (中间件)
       else if (q.includes('中间件') || q.includes('消息队列') || q.includes('rpc') || q.includes('网关')) {
         matchedNodes = nodes.filter(n => n.clusterDomain === '中间件' || n.domain === '中间件' || (n.tags && n.tags.some(t => t.includes('中间件') || t.includes('微服务'))));
@@ -661,10 +661,10 @@
       }
       // 3. AI / 人工智能 / 机器学习 / MLOps
       else if (q.includes('ai') || q.includes('人工智能') || q.includes('机器学习') || q.includes('大模型') || q.includes('深度学习') || q.includes('mlops') || q.includes('算法')) {
-        matchedNodes = nodes.filter(n => 
-          n.clusterDomain === '机器学习' || 
-          n.domain === '人工智能' || 
-          n.domain === '机器学习' || 
+        matchedNodes = nodes.filter(n =>
+          n.clusterDomain === '机器学习' ||
+          n.domain === '人工智能' ||
+          n.domain === '机器学习' ||
           n.domain === 'MLOps' ||
           (n.tags && n.tags.some(t => {
             const tl = t.toLowerCase();
@@ -693,7 +693,7 @@
             <span>下方矩阵已为您筛选出全部项目卡片，右侧星盘已同步聚光高亮，下拉即可浏览。</span>
           </p>
         `;
-      } 
+      }
       // 5. Foundations / Universities
       else if (q.includes('基金会') || q.includes('高校') || q.includes('大学') || q.includes('院所') || q.includes('科研')) {
         matchedNodes = nodes.filter(n => n.tier_level === 'foundation' || n.type === '基金会' || n.type === '高校' || n.type === '科研院所');
@@ -706,7 +706,7 @@
             <span>下方左侧矩阵已列出全部学术与基金会组织，右侧星盘已同步展现，下拉即可查看。</span>
           </p>
         `;
-      } 
+      }
       // 6. Database
       else if (q.includes('数据库') || q.includes('database') || q.includes('db') || q.includes('sql')) {
         matchedNodes = nodes.filter(n => n.clusterDomain === '数据库' || n.domain === '数据库' || (n.tags && n.tags.some(t => t.includes('数据'))));
@@ -737,7 +737,7 @@
       else {
         const cleanQuery = q.replace(/(有哪些|关于|什么是|请问|请列出|包含|的|社区|项目|组织|赛道|领域|或者|和|与|？|\?)/g, ' ').trim();
         const keywords = cleanQuery.split(/\s+/).filter(k => k.length > 0);
-        
+
         matchedNodes = nodes.filter(n => {
           return keywords.some(k => {
             return n.name.toLowerCase().includes(k) ||

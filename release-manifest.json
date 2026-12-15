@@ -1,14 +1,14 @@
 {
   "format_version": 1,
-  "source_sha": "fc26d0bbfd42c0c0f3ddbf0d6028f950e97d615d",
+  "source_sha": "68738ebb434f72d18da94ddc7fcc4cffb11d9513",
   "content_version": "2026-10-16-c1-release-candidate",
   "schema_version": "1",
-  "generated_at": "2026-12-15T08:04:13.973Z",
+  "generated_at": "2026-12-15T08:17:31.222Z",
   "target_url": "https://ossmap.kaiyuanshe.cn",
   "base_path": "/",
   "toolchain": {
-    "node": "v24.22.1",
-    "rust": "rustc 1.63.0"
+    "node": "v26.12.1",
+    "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
   },
   "files": [
     {
@@ -18,13 +18,13 @@
     },
     {
       "path": "404.html",
-      "size": 16805,
-      "sha256": "4847ecb11ec28bb7cf260539dd350abb7025538a0bc9af8ec733f03e39b242f8"
+      "size": 16822,
+      "sha256": "dbc16f86ae3a4ea1185d17dfb969bbba9e3bd4feeaf26a97d2e3ce0d843fbefe"
     },
     {
       "path": "ai.html",
-      "size": 288623,
-      "sha256": "0763a10a37dee25781b1714426c10f16cf26809f1ce91c49dd2ceb9e134349d2"
+      "size": 288595,
+      "sha256": "f5fd30769fffe886c3e1279c3f249ef0477993125ff4aaa701b3acfd33dd9d8e"
     },
     {
       "path": "assets/apexcharts.esm-6jCy3kQV.js",
@@ -178,8 +178,8 @@
     },
     {
       "path": "galaxy/index.html",
-      "size": 128927,
-      "sha256": "fe652d305b433473630a995338e4c2ec0e44c2da7897beb0bb673267f879da94"
+      "size": 128854,
+      "sha256": "a68cc77c7ea422c5cf95a91ed11936c67c463d57753add37f297155c697d4557"
     },
     {
       "path": "images/favicon.png",
@@ -198,8 +198,8 @@
     },
     {
       "path": "images/qr_code.svg",
-      "size": 5914,
-      "sha256": "6b4da30447fc26d005f389e71c091278fcf49f8711173ca3ad743a75130c76f2"
+      "size": 8102,
+      "sha256": "a353ec338f0ffe372a4d0d336ad6aed1d870325da73ccd5013ab98837249922e"
     },
     {
       "path": "images/social.png",
@@ -208,8 +208,8 @@
     },
     {
       "path": "index.html",
-      "size": 16805,
-      "sha256": "4847ecb11ec28bb7cf260539dd350abb7025538a0bc9af8ec733f03e39b242f8"
+      "size": 16822,
+      "sha256": "dbc16f86ae3a4ea1185d17dfb969bbba9e3bd4feeaf26a97d2e3ce0d843fbefe"
     },
     {
       "path": "logos/0c25e21e0ae9941e507a3f90651a9647875a46b17d32b7990644ad16a33ba25a.png",
@@ -372,6 +372,6 @@
       "sha256": "a5dc8f12e6734c72de48f5799ce47a507fabbd5d6d9238544a9b61bfc95d7f70"
     }
   ],
-  "artifact_bytes": 4691523,
-  "artifact_sha256": "9ae1bc4108417fc393913e783902c748983ae6839367beb7fb2735681dba414e"
+  "artifact_bytes": 4693644,
+  "artifact_sha256": "aea5e8b17cd00c1f21826f609b6926be733d917157cd2fb5144a60fd236f99ae"
 }
