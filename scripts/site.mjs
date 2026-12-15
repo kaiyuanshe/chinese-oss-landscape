@@ -106,13 +106,22 @@ const build = (contentFile) =>
     const brand = JSON.parse(
       await readFile(path.join(root, "site/brand.json"), "utf8"),
     );
+    // Include the companion pages previously maintained only on the build branch.
+    const launcher = await readFile(path.join(root, "site/launcher.html"), "utf8");
+    await cp(path.join(root, "site/pages"), staging, { recursive: true });
+    const hostname = new URL(base.url).hostname;
+    if (hostname === "ossmap.kaiyuanshe.cn") {
+      await writeFile(path.join(staging, "CNAME"), `${hostname}\n`);
+    }
     // Keep asset/data links valid after refreshing nested SPA routes.
     await writeFile(
       indexPath,
-      applySiteMetadata(html, brand, base).replace(
-        "<head>",
-        `<head><base href="${escapedPath}">`,
-      ),
+      applySiteMetadata(html, brand, base)
+        .replace("</body>", () => `${launcher}</body>`)
+        .replace(
+          "<head>",
+          `<head><base href="${escapedPath}">`,
+        ),
     );
   }).catch((error) => {
     console.error(

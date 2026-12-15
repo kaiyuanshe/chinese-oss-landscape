@@ -18,7 +18,7 @@ description: 发现源于中国的开源软件、模型权重、数据集、开�
 #
 # url: <LANDSCAPE_URL>
 #
-url: http://127.0.0.1:8000
+url: https://ossmap.kaiyuanshe.cn
 
 # Analytics (optional)
 #
@@ -38,7 +38,6 @@ url: http://127.0.0.1:8000
 #
 # base_path: /<BASE_PATH>
 #
-base_path: /chinese-oss-landscape
 
 # Categories (optional)
 #
