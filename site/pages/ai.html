@@ -618,9 +618,10 @@
       div.className = 'flex items-start justify-end gap-2';
       div.innerHTML = `
         <div class="chat-bubble-user px-3 py-1.5 rounded-2xl rounded-tr-none text-white max-w-[85%] shadow-md text-xs">
-          <p>${text}</p>
+          <p></p>
         </div>
       `;
+      div.querySelector('p').textContent = text;
       chatMessages.appendChild(div);
       chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
     }
@@ -751,7 +752,7 @@
           const sampleNames = matchedNodes.slice(0, 8).map(n => n.name).join('、');
           replyHtml = `
             <p class="font-semibold text-cyan-300 mb-1">🔍 匹配到相关组织/项目 ${matchedNodes.length} 个</p>
-            <p class="text-gray-200">为您筛选出与「<strong>${originalQ}</strong>」相关的 <strong>${matchedNodes.length} 个</strong> 组织（如 <strong>${sampleNames}</strong> 等）。</p>
+            <p class="text-gray-200">为您筛选出与「<strong data-question></strong>」相关的 <strong>${matchedNodes.length} 个</strong> 组织（如 <strong>${sampleNames}</strong> 等）。</p>
             <p class="text-[11px] text-gray-400 mt-1.5 flex items-center gap-1.5">
               <i class="fa-solid fa-circle-info text-cyan-400"></i>
               <span>下方左侧全景矩阵已直接列出这些卡片，右侧星盘已聚光定位，下拉即可查看。</span>
@@ -759,7 +760,7 @@
           `;
         } else {
           replyHtml = `
-            <p class="text-gray-300">暂未匹配到直接包含「<strong>${originalQ}</strong>」的特定组织。您可以尝试按赛道（如<strong>中间件、AI、数据库、云原生</strong>）或项目名提问。</p>
+            <p class="text-gray-300">暂未匹配到直接包含「<strong data-question></strong>」的特定组织。您可以尝试按赛道（如<strong>中间件、AI、数据库、云原生</strong>）或项目名提问。</p>
           `;
         }
       }
@@ -787,6 +788,8 @@
           </div>
         </div>
       `;
+      const question = botDiv.querySelector('[data-question]');
+      if (question) question.textContent = originalQ;
       chatMessages.appendChild(botDiv);
     }
 
