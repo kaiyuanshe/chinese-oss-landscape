@@ -1,14 +1,14 @@
 {
   "format_version": 1,
-  "source_sha": "79ce758032a8f74ef7749a740d89b6a001833dda",
+  "source_sha": "9772d1d5a8d70e9acbcd18648efe20829139ee06",
   "content_version": "2026-10-16-c1-release-candidate",
   "schema_version": "1",
-  "generated_at": "2026-10-27T10:25:09.912Z",
-  "target_url": "http://127.0.0.1:8000",
-  "base_path": "/chinese-oss-landscape",
+  "generated_at": "2026-12-15T07:56:58.429Z",
+  "target_url": "https://ossmap.kaiyuanshe.cn",
+  "base_path": "/",
   "toolchain": {
-    "node": "v26.12.1",
-    "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+    "node": "v24.22.1",
+    "rust": "rustc 1.63.0"
   },
   "files": [
     {
@@ -18,8 +18,13 @@
     },
     {
       "path": "404.html",
-      "size": 13579,
-      "sha256": "8bdb7aca744ddef24776a5aa9bb2333b56839cbdf3d6f9f17b105db8c760222b"
+      "size": 16805,
+      "sha256": "4847ecb11ec28bb7cf260539dd350abb7025538a0bc9af8ec733f03e39b242f8"
+    },
+    {
+      "path": "ai.html",
+      "size": 288459,
+      "sha256": "3944429f392bf668a6da9fa7cc5a9d9ce8694c33c10da351ecf5470e20aef8d5"
     },
     {
       "path": "assets/apexcharts.esm-6jCy3kQV.js",
@@ -137,9 +142,14 @@
       "sha256": "b14953592c63d16fb50fb8eb084b18865a009144c3cf17e336d967fcfd00368b"
     },
     {
+      "path": "CNAME",
+      "size": 21,
+      "sha256": "602ff8f3fb210a3a3f2d6c23ff6b4a224ff8d9b235aa70e0cafac180ca00fe89"
+    },
+    {
       "path": "data/base.json",
-      "size": 10514,
-      "sha256": "bf1a0ead15561a86c67dd9cffd86648da5c2e5765148d5031917386f2ca344f2"
+      "size": 10484,
+      "sha256": "f104857b5ab2798a13048c90631b8820fe4127a2b7118189e7cb7a8ba83933f2"
     },
     {
       "path": "data/full.json",
@@ -165,6 +175,11 @@
       "path": "fonts/orbitron-medium-webfont.woff",
       "size": 10704,
       "sha256": "faafeea3974c2ccdaa9c4043ab5b4eb343cf5ee998081f5c12c8948c4dc0a217"
+    },
+    {
+      "path": "galaxy/index.html",
+      "size": 128927,
+      "sha256": "fe652d305b433473630a995338e4c2ec0e44c2da7897beb0bb673267f879da94"
     },
     {
       "path": "images/favicon.png",
@@ -193,8 +208,8 @@
     },
     {
       "path": "index.html",
-      "size": 13579,
-      "sha256": "8bdb7aca744ddef24776a5aa9bb2333b56839cbdf3d6f9f17b105db8c760222b"
+      "size": 16805,
+      "sha256": "4847ecb11ec28bb7cf260539dd350abb7025538a0bc9af8ec733f03e39b242f8"
     },
     {
       "path": "logos/0c25e21e0ae9941e507a3f90651a9647875a46b17d32b7990644ad16a33ba25a.png",
@@ -357,6 +372,6 @@
       "sha256": "a5dc8f12e6734c72de48f5799ce47a507fabbd5d6d9238544a9b61bfc95d7f70"
     }
   ],
-  "artifact_bytes": 4267530,
-  "artifact_sha256": "9859088cacd9cb20be3ef096115a03402a4dc866427084218124ce230023a34e"
+  "artifact_bytes": 4691359,
+  "artifact_sha256": "a80556510ca8ad3c9ed6e6fa9911996aa5f18543b6ef676db135758101a1ee9b"
 }
