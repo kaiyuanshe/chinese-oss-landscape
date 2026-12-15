@@ -1,9 +1,9 @@
 {
   "format_version": 1,
-  "source_sha": "9772d1d5a8d70e9acbcd18648efe20829139ee06",
+  "source_sha": "fc26d0bbfd42c0c0f3ddbf0d6028f950e97d615d",
   "content_version": "2026-10-16-c1-release-candidate",
   "schema_version": "1",
-  "generated_at": "2026-12-15T07:56:58.429Z",
+  "generated_at": "2026-12-15T08:04:13.973Z",
   "target_url": "https://ossmap.kaiyuanshe.cn",
   "base_path": "/",
   "toolchain": {
@@ -23,8 +23,8 @@
     },
     {
       "path": "ai.html",
-      "size": 288459,
-      "sha256": "3944429f392bf668a6da9fa7cc5a9d9ce8694c33c10da351ecf5470e20aef8d5"
+      "size": 288623,
+      "sha256": "0763a10a37dee25781b1714426c10f16cf26809f1ce91c49dd2ceb9e134349d2"
     },
     {
       "path": "assets/apexcharts.esm-6jCy3kQV.js",
@@ -372,6 +372,6 @@
       "sha256": "a5dc8f12e6734c72de48f5799ce47a507fabbd5d6d9238544a9b61bfc95d7f70"
     }
   ],
-  "artifact_bytes": 4691359,
-  "artifact_sha256": "a80556510ca8ad3c9ed6e6fa9911996aa5f18543b6ef676db135758101a1ee9b"
+  "artifact_bytes": 4691523,
+  "artifact_sha256": "9ae1bc4108417fc393913e783902c748983ae6839367beb7fb2735681dba414e"
 }
