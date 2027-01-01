@@ -1,0 +1,7 @@
+/xO-v*.sqlite
+/xO-v*.html
+/context.mjs
+/xo.yml
+/public/
+/.netlify/
+.env*
