@@ -115,6 +115,7 @@ def fact(x):
  names=[x['n'],x.get('alias',''),x['n'].removeprefix('Apache ')]
  data=[x['n'],x['kind'],*x['domains'],x.get('desc',''),x.get('by',''),x.get('f',''),x.get('phase',''),x.get('dontext',''),*x.get('biz',[])[:3]]
  if x.get('annual'):data.append('2025 OpenRank '+str(x['annual']))
+ if x.get('openrank'):data.append('2026-06至11月 OpenRank '+str(x['openrank']))
  if x.get('activity'):data.append('2026-06至11月 Activity '+str(x['activity']))
  urls=[x.get('don'),x.get('stage'),*x.get('biz',[])[3:4],*[u for n,u in x.get('links',[])],*[g['resources'][r]['url'] for r in x['resources']]]
  return [list(filter(None,names)),' '.join(str(t) for t in data if t)+' '+' '.join(list(dict.fromkeys(filter(None,urls)))[:3])]
@@ -122,6 +123,11 @@ counts=collections.Counter(x['kind'] for x in entries)
 totals={k:sum(k in x['domains'] for x in entries) for k in g['taxonomy']}
 assert len(totals)==13 and min(totals.values())>0
 stats=f"评审版 {g['version']} {g['snapshot']} 目录共 {len(entries)} 条 {dump(counts)}。跨领域重叠 {dump(totals)}。非全国总数。"
+for metric in ('openrank','activity'):
+ measured=[x for x in entries if x.get(metric) and x[metric][-1] is not None]
+ measured.sort(key=lambda x:x[metric][-1],reverse=True)
+ stats+=f" 2026年11月 {metric} 有值仓库 {len(measured)} 个，前3 名 "+'、'.join(f"{x['n']} {x[metric][-1]}" for x in measured[:3])
+stats+='。健康度默认展示 OpenRank，按用户指明的指标回答。'
 packed=base64.b64encode(zlib.compress(dump([stats,list(map(fact,entries))]).encode(),9)).decode()
 flow=json.loads((root/'chatflow.json').read_text(encoding='utf8'))
 flow['workflow']['graph']['nodes'][1]['data']['code']=(root/'retrieve.py').read_text(encoding='utf8').replace('__DATA__',packed)

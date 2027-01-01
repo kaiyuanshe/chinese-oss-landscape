@@ -1,8 +1,15 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert')
 const els={},el=id=>els[id]??={children:[],classList:{add(){},remove(){}},lastChild:{},blur(){},setAttribute(){},addEventListener(){},replaceChildren(){},insertAdjacentHTML(){},append(){},showModal(){}}
 const document={body:el('body'),documentElement:{},getElementById:el,querySelector:el,createElement:el,createTreeWalker:()=>({nextNode:()=>false})}
-const code=fs.readFileSync(__dirname+'/xO-v0.9.7.html','utf8').split('<script>')[1].split('</script>')[0]
+const code=fs.readFileSync(__dirname+'/xO-v0.9.8.html','utf8').split('<script>')[1].split('</script>')[0]
 vm.runInNewContext(code+`
+for(let i=0;i<7;i++){
+ runQuery(samples[i][1])
+ assert($('answer').innerHTML)
+ if(i===4){assert.equal(order,'openrank');assert(cur.every((x,j)=>!j||last(cur[j-1],order)>=last(x,order)))}
+}
+runQuery('活跃度');assert.equal(order,'activity')
+runQuery('健康度');assert.equal(order,'openrank')
 for(const t of db.taxonomy){
  runQuery(t)
  assert.strictEqual(cur.length,D.filter(x=>fields(x).includes(t)).length,t)
