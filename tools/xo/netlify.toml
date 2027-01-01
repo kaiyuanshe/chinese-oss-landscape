@@ -1,0 +1,6 @@
+[build]
+  command = "python3 build.py && python3 verify.py && mkdir -p public && cp xO-v0.9.7.html public/index.html && cp xO-v0.9.7.html public/xo.html"
+  publish = "public"
+  functions = "netlify/functions"
+[functions]
+  node_bundler = "esbuild"
